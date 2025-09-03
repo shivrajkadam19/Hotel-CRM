@@ -1,0 +1,138 @@
+<template>
+    <div class="dashboard-container slds-grid slds-wrap slds-gutters">
+
+        <!-- Heading -->
+        <div class="slds-col slds-size_1-of-1">
+            <h1 class="dashboard-heading slds-p-left_large ">Hi, Shivraj!</h1>
+        </div>
+
+        <!-- Current Booking -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+            <div class="slds-card custom-card same-height slds-p-around_large slds-m-around_large ">
+
+                <header class="slds-card__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <h2 class="slds-text-heading_small">Current Booking</h2>
+                    <span class="slds-badge slds-theme_success">Upcoming</span>
+                </header>
+                <div class="slds-card__body slds-card__body_inner">
+                    <p><strong>Booking ID:</strong> BKG-1001</p>
+                    <div class="slds-grid slds-wrap slds-gutters_x-small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Check-in:</strong> 2025-09-10</p>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <p><strong>Check-out:</strong> 2025-09-12</p>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slds-card__footer slds-grid slds-grid_align-left">
+                        <lightning-button class="slds-m-right_large" variant="brand-outline" label="View"></lightning-button>
+                        <lightning-button variant="destructive" label="Cancel"></lightning-button>
+                </footer>
+            </div>
+        </div>
+
+        <!-- My Bookings -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+            <div class="slds-card custom-card same-height slds-p-around_large slds-m-around_large">
+                <header class="slds-card__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <h2 class="slds-text-heading_small">My Bookings</h2>
+                    <lightning-button variant="brand-outline"  label="View All" data-page="booking" onclick={handleNavigate}>
+                    </lightning-button>
+                </header>
+                <div class="slds-card__body slds-card__body_inner">
+
+                    <div class="slds-box slds-theme_default slds-m-around_x-small">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-2 slds-border_right">
+                                <div class="slds-text-heading_large slds-text-align_center">2</div>
+                                <div class="slds-text-title slds-text-align_center">Upcoming</div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="slds-text-heading_large slds-text-align_center">1</div>
+                                <div class="slds-text-title slds-text-align_center">Past</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Payments -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+            <div class="slds-card custom-card same-height slds-p-around_large slds-m-around_large">
+                <header class="slds-card__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <h2 class="slds-text-heading_small">Payments</h2>
+                    <lightning-button variant="brand-outline" label="View History" data-page="payment" onclick={handleNavigate}>
+                    </lightning-button>
+                </header>
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-text-heading_large">$320</div>
+                    <div class="slds-text-title">Last Payment</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Requests -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+            <div class="slds-card custom-card same-height slds-p-around_large slds-m-around_large">
+                <header class="slds-card__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <h2 class="slds-text-heading_small">Service Requests</h2>
+                    <lightning-button variant="brand-outline" label="Raise Request" data-page="servicerequest" onclick={handleNavigate}>
+                    </lightning-button>
+                </header>
+                <div class="slds-card__body slds-card__body_inner">
+
+                    <div class="slds-box slds-theme_default slds-m-around_x-small">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-2 slds-border_right">
+                                <div class="slds-text-heading_large slds-text-align_center">2</div>
+                                <div class="slds-text-title slds-text-align_center">open</div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="slds-text-heading_large slds-text-align_center">1</div>
+                                <div class="slds-text-title slds-text-align_center">closed</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+            <div class="slds-card custom-card same-height slds-p-around_large slds-m-around_large">
+                <header class="slds-card__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <h2 class="slds-text-heading_small">Profile</h2>
+                    <lightning-button variant="brand-outline" label="Update Profile" data-page="profile" onclick={handleNavigate}>
+                    </lightning-button>
+                </header>
+                <div class="slds-card__body slds-card__body_inner">
+                    <p><strong>Name:</strong> Shivraj S.</p>
+                    <p><strong>Email:</strong> shivraj@example.com</p>
+                    <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Raise a Complaint -->
+        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+            <div class="slds-card custom-card same-height slds-p-around_large slds-m-around_large">
+                <header class="slds-card__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <h2 class="slds-text-heading_small">Raise a Complaint</h2>
+                    <lightning-button variant="brand-outline" label="Raise Complaint" onclick={openComplaintModal}>
+                    </lightning-button>
+                </header>
+                <div class="slds-card__body slds-card__body_inner">
+                    <p>Have an issue with your stay or booking? Raise a complaint directly from here and our team will
+                        get back to you soon.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</template>

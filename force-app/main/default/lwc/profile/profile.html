@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title="Edit Profile" icon-name="standard:contact">
+        <div class="slds-p-around_medium">
+
+            <!-- Profile Form -->
+            <lightning-record-edit-form>
+                <div class="slds-form">
+
+                    <!-- Row: Left = Name + Email, Right = Profile Image -->
+                    <div class="slds-grid slds-gutters slds-m-bottom_medium">
+                        <!-- Left Column -->
+                        <div class="slds-col slds-size_2-of-3">
+                            <lightning-input type="text" label="Full Name" value="Shivraj S."></lightning-input>
+                            <lightning-input disabled type="email" label="Email"></lightning-input>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="slds-col slds-size_1-of-3 slds-align_absolute-center">
+                            <template if:true={trailheadLogoUrl}>
+                                <img style="height:120px; width:120px; border-radius:100%;" src={trailheadLogoUrl}></img>
+                            </template>
+                            <lightning-input type="file" label="Upload Profile Image"></lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input type="tel" label="Phone"></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input type="date" label="Birthdate"></lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Extra -->
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input type="text" label="Gender"></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input disabled type="text" label="Last Modified By"></lightning-input>
+                        </div>
+                    </div>
+
+                    <!-- Address (full width) -->
+                    <lightning-textarea label="Address"></lightning-textarea>
+                </div>
+
+                <!-- Footer Buttons -->
+                <div class="slds-m-top_large slds-grid slds-grid_align-end">
+                    <lightning-button variant="neutral" label="Cancel"></lightning-button>
+                    <lightning-button variant="brand" label="Save Changes" class="slds-m-left_small"></lightning-button>
+                </div>
+            </lightning-record-edit-form>
+        </div>
+    </lightning-card>
+</template>

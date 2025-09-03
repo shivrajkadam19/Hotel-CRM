@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Booking Management" icon-name="custom:custom63">
+        <div class="slds-p-horizontal_medium slds-p-vertical_small">
+            <!-- Header -->
+            <div class="slds-grid slds-grid_align-spread slds-m-bottom_medium">
+                <h2 class="slds-text-heading_medium">Bookings</h2>
+                <lightning-button
+                    label="Create Booking"
+                    onclick={handleCreateBooking}
+                    variant="brand">
+                </lightning-button>
+            </div>
+
+            <!-- Filter -->
+            <lightning-combobox
+                name="statusFilter"
+                label="Filter by Status"
+                value={selectedStatus}
+                placeholder="Select Status"
+                options={statusOptions}
+                onchange={handleFilterChange}>
+            </lightning-combobox>
+        </div>
+
+        <!-- Data Table -->
+        <lightning-datatable
+            key-field="id"
+            data={filteredBookings}
+            columns={columns}
+            hide-checkbox-column="true"
+            show-row-number-column="true"
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+    </lightning-card>
+</template>

@@ -1,0 +1,38 @@
+<template>
+    <lightning-modal-header label="Raise a Complaint"></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="slds-p-around_medium">
+            <lightning-input 
+                label="Subject" 
+                value={subject} 
+                onchange={handleInputChange} 
+                data-field="subject"
+                required>
+            </lightning-input>
+
+            <lightning-textarea 
+                label="Description" 
+                value={description} 
+                onchange={handleInputChange} 
+                data-field="description"
+                placeholder="Add more details to help us resolve it faster"
+                required>
+            </lightning-textarea>
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button 
+            label="Cancel" 
+            onclick={handleClose} 
+            variant="neutral">
+        </lightning-button>
+
+        <lightning-button 
+            class="slds-m-left_small"
+            label="Submit" 
+            onclick={handleSubmit} 
+            variant="brand">
+        </lightning-button>
+    </lightning-modal-footer>
+</template>

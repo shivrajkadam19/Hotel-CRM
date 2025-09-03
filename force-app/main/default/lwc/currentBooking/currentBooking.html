@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title="Current Booking" icon-name="standard:scan_card">
+        <!-- Actions in card header -->
+        <template slot="actions">
+            <template if:true={hasCurrentBooking}>
+                <lightning-badge label={effectiveStatus} variant={statusVariant}></lightning-badge>
+                <lightning-button variant="neutral" label="Modify" onclick={handleModify} class="slds-m-left_x-small"></lightning-button>
+                <lightning-button variant="destructive" label={cancelButtonLabel} disabled={isCancelled} onclick={handleCancel} class="slds-m-left_x-small"></lightning-button>
+            </template>
+            <template if:false={hasCurrentBooking}>
+                <lightning-badge label="None" variant="inverse"></lightning-badge>
+                <lightning-button variant="brand" label="New Booking" onclick={handleNewBooking} class="slds-m-left_x-small"></lightning-button>
+            </template>
+        </template>
+
+        <!-- Card body -->
+        <div class="slds-p-around_medium">
+            <template if:true={hasCurrentBooking}>
+                <div class="slds-m-bottom_small">
+                    <p class="slds-text-body_small slds-text-color_weak">Booking ID</p>
+                    <p class="slds-text-body_regular">{currentBooking.id}</p>
+                </div>
+                <lightning-layout multiple-rows="false">
+                    <lightning-layout-item size="6" padding="around-small">
+                        <p class="slds-text-body_small slds-text-color_weak">Check-in</p>
+                        <p class="slds-text-body_regular">{currentBooking.startDate}</p>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6" padding="around-small">
+                        <p class="slds-text-body_small slds-text-color_weak">Check-out</p>
+                        <p class="slds-text-body_regular">{currentBooking.endDate}</p>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+            <template if:false={hasCurrentBooking}>
+                <p class="slds-text-body_small slds-text-color_weak">No upcoming bookings</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
