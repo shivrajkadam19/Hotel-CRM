@@ -1,0 +1,18 @@
+<template>
+    <lightning-modal-header label="Cancel Booking"></lightning-modal-header>
+
+    <lightning-modal-body>
+        <lightning-input 
+            type="text"
+            label="Cancellation Reason"
+            onchange={handleChange}
+            placeholder="Enter reason for cancellation"
+            required>
+        </lightning-input>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button variant="neutral" label="Close" onclick={handleCancel}></lightning-button>
+        <lightning-button variant="destructive" label="Confirm Cancel" onclick={handleConfirm}></lightning-button>
+    </lightning-modal-footer>
+</template>

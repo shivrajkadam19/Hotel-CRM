@@ -1,13 +1,41 @@
-import { LightningElement, track } from 'lwc';
+import { LightningElement, track, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
+import { refreshApex } from '@salesforce/apex';
+import reservationForm from 'c/reservationForm';
+import getBookings from '@salesforce/apex/BookingController.getBookings';
+import cancelBookingModal from 'c/cancelBookingModal';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
 export default class Booking extends NavigationMixin(LightningElement) {
     @track selectedStatus = '';
-    @track bookings = [
-        { id: '1', name: 'RES-0001', status: 'Upcoming', date: '2025-09-10' },
-        { id: '2', name: 'RES-0002', status: 'Completed', date: '2025-08-15' },
-        { id: '3', name: 'RES-0003', status: 'Previous', date: '2025-07-20' }
-    ];
+    @track bookings = [];
+    @track error;
+
+    wiredBookingsResult;
+
+    // Wire Apex call
+    @wire(getBookings)
+    wiredBookings(result) {
+        this.wiredBookingsResult = result;
+        const { error, data } = result;
+
+        console.log('--- wiredBookings called ---');
+        if (data) {
+            console.log('Raw bookings:', JSON.stringify(data));
+            this.bookings = data.map(res => ({
+                id: res.Id,
+                name: res.Name,
+                status: res.Status__c,
+                date: res.Check_In_Date__c
+            }));
+            this.error = undefined;
+            console.log('Transformed bookings:', JSON.stringify(this.bookings));
+        } else if (error) {
+            console.error('Error fetching bookings:', JSON.stringify(error));
+            this.error = error;
+            this.bookings = [];
+        }
+    }
 
     columns = [
         {
@@ -21,15 +49,25 @@ export default class Booking extends NavigationMixin(LightningElement) {
             }
         },
         { label: 'Status', fieldName: 'status' },
-        { label: 'Date', fieldName: 'date', type: 'date' }
+        { label: 'Check-In Date', fieldName: 'date', type: 'date' },
+        {
+            type: 'action',
+            typeAttributes: {
+                rowActions: [
+                    { label: 'View', name: 'navigateToDetail' },
+                    { label: 'Cancel', name: 'cancel', iconName: 'utility:delete', destructive: true }
+                ]
+            }
+        }
     ];
+
 
     get statusOptions() {
         return [
             { label: 'All', value: '' },
-            { label: 'Upcoming', value: 'Upcoming' },
-            { label: 'Completed', value: 'Completed' },
-            { label: 'Previous', value: 'Previous' }
+            { label: 'Upcoming', value: 'Requested' },
+            { label: 'Confirmed', value: 'Confirm' },
+            { label: 'Cancelled', value: 'Cancel' }
         ];
     }
 
@@ -44,6 +82,7 @@ export default class Booking extends NavigationMixin(LightningElement) {
 
     handleFilterChange(event) {
         this.selectedStatus = event.detail.value;
+        console.log('Filter changed to:', this.selectedStatus);
     }
 
     handleCreateBooking() {
@@ -54,21 +93,76 @@ export default class Booking extends NavigationMixin(LightningElement) {
         const actionName = event.detail.action.name;
         const row = event.detail.row;
 
-        if (actionName === 'navigateToDetail') {
-            this.navigateToBookingDetail(row.name); // pass record Name
+        console.log('Row action:', actionName, row);
+
+        switch (actionName) {
+            case 'navigateToDetail':
+                this.navigateToBookingDetail(row.id, row.name);
+                break;
+            case 'cancel':
+                this.openCancelBookingModal(row.id, row.name);
+                break;
+            default:
+                console.log('Unknown row action:', actionName);
+                break;
         }
+
     }
 
-    navigateToBookingDetail(bookingName) {
+    navigateToBookingDetail(id, name) {
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',
             attributes: {
-                name: 'bookingDetails__c' // API Name of your Experience Cloud page
+                name: 'bookingDetails__c'
             },
             state: {
-                bookingName: bookingName
+                id: id,
+                name: name
             }
         });
+    }
+
+    async openCreateBookingModal() {
+        const result = await reservationForm.open({
+            size: 'large',
+            description: 'Create a new reservation',
+            label: 'Create Reservation'
+        });
+
+        if (result === 'success') {
+            console.log('Reservation created, refreshing bookings...');
+            await refreshApex(this.wiredBookingsResult);
+        }
+    }
+
+    async openCancelBookingModal(bookingId, bookingName) {
+        const result = await cancelBookingModal.open({
+            size: 'small',
+            description: 'Cancel booking',
+            bookingId: bookingId,
+            bookingName: bookingName
+        });
+
+        if (result?.status === 'success') {
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Success',
+                    message: `Booking ${bookingName} cancelled successfully.`,
+                    variant: 'success'
+                })
+            );
+
+            await refreshApex(this.wiredBookingsResult);
+        }
+        else if (result?.status === 'error') {
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Error',
+                    message: result.message,
+                    variant: 'error'
+                })
+            );
+        }
     }
 
 }

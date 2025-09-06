@@ -6,7 +6,7 @@
                 <h2 class="slds-text-heading_medium">Bookings</h2>
                 <lightning-button
                     label="Create Booking"
-                    onclick={handleCreateBooking}
+                    onclick={openCreateBookingModal}
                     variant="brand">
                 </lightning-button>
             </div>
@@ -32,4 +32,5 @@
             onrowaction={handleRowAction}>
         </lightning-datatable>
     </lightning-card>
+    
 </template>

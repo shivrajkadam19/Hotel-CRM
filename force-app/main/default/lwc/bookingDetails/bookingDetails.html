@@ -1,18 +1,94 @@
 <template>
-    <lightning-card>
-        <nav class="slds-m-around_medium" aria-label="Breadcrumbs">
-            <ol class="slds-breadcrumb slds-list_horizontal slds-wrap">
-                <li class="slds-breadcrumb__item">
-                    <a href="/bookings">Booking</a>
-                </li>
-                <li class="slds-breadcrumb__item">
-                    <span>{bookingName}</span>
-                </li>
-            </ol>
-        </nav>
-
-        <div class="slds-p-around_medium">
-            <h1 class="slds-text-heading_medium">Booking Details: {bookingName}</h1>
+    <!-- Page Wrapper -->
+    <lightning-card title="Reservation Details">
+        <!-- Header Actions -->
+        <div slot="actions">
+            <lightning-button variant="destructive" label="Cancel Bokking" onclick={openCancelBookingModal}></lightning-button>
         </div>
+
+        <!-- Breadcrumbs -->
+        <lightning-breadcrumbs class="slds-p-horizontal_medium slds-p-vertical_medium">
+            <lightning-breadcrumb label="Booking" onclick={navigateBack}></lightning-breadcrumb>
+            <lightning-breadcrumb label={name}></lightning-breadcrumb>
+        </lightning-breadcrumbs>
+
+        <!-- Tabs -->
+        <lightning-tabset variant="scoped" active-tab-value={activeTab} onactive={switchTab}>
+
+            <!-- Related tab -->
+            <lightning-tab label="Related" value="related">
+
+                <!-- Line Items -->
+                <lightning-card title="Rooms">
+                    <div slot="actions">
+                        <lightning-button label="New" onclick={handleNewLineItem}></lightning-button>
+                    </div>
+
+                    <template if:true={lineItems.length}>
+                        <lightning-datatable key-field="id" data={lineItems} columns={lineItemColumns}
+                            hide-checkbox-column="true" show-row-number-column="false">
+                        </lightning-datatable>
+                    </template>
+
+                    <template if:false={lineItems.length}>
+                        <p class="slds-p-around_small">No line items</p>
+                    </template>
+                </lightning-card>
+
+
+                <!-- Service Requests -->
+                <lightning-card title="Service Requests">
+                    <div slot="actions">
+                        <lightning-button label="New" onclick={handleNewServiceRequest}></lightning-button>
+                    </div>
+
+                    <template if:true={serviceRequests.length}>
+                        <lightning-datatable 
+                            key-field="Id" 
+                            data={serviceRequests} 
+                            columns={serviceRequestColumns}
+                            hide-checkbox-column
+                            show-row-number-column="false">
+                        </lightning-datatable>
+
+                    </template>
+
+                    <template if:false={serviceRequests.length}>
+                        <p class="slds-p-around_small">No service requests</p>
+                    </template>
+                </lightning-card>
+            </lightning-tab>
+
+            <!-- Details tab -->
+             <lightning-tab label="Details" value="details">
+                <template if:true={reservation}>
+                    <lightning-record-view-form record-id={reservation.Id} object-api-name="Reservation__c">
+                        <lightning-output-field field-name="Name"></lightning-output-field>
+                        <lightning-output-field field-name="Check_In_Date__c"></lightning-output-field>
+                        <lightning-output-field field-name="Check_Out_Date__c"></lightning-output-field>
+                        <lightning-output-field field-name="Number_of_Guests__c"></lightning-output-field>
+                        <lightning-output-field field-name="Number_of_Nights__c"></lightning-output-field>
+                        <lightning-output-field field-name="Status__c"></lightning-output-field>
+                        <lightning-output-field field-name="Payment_Status__c"></lightning-output-field>
+                        <template if:true={showCancellationReason}>
+                            <lightning-output-field field-name="Cancellation_Reason__c"></lightning-output-field>
+                        </template>
+                        <lightning-output-field field-name="Total_Amount__c"></lightning-output-field>
+                        <lightning-output-field field-name="Advance_Payment__c"></lightning-output-field>
+                    </lightning-record-view-form>
+
+                    <lightning-layout horizontal-align="space" class="slds-m-top_medium">
+                        <lightning-button variant="brand" label="Check In" onclick={handleCheckIn}></lightning-button>
+                        <lightning-button variant="destructive" label="Cancel Reservation" onclick={openCancelBookingModal}></lightning-button>
+                        <lightning-button variant="neutral" label="Refund" onclick={handleRefund}></lightning-button>
+                    </lightning-layout>
+                </template>
+
+                <template if:false={reservation}>
+                    <p class="slds-p-around_medium">No reservation details found.</p>
+                </template>
+            </lightning-tab>
+
+        </lightning-tabset>
     </lightning-card>
 </template>

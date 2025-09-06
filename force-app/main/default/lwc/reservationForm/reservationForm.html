@@ -1,0 +1,51 @@
+<template>
+    <lightning-modal-header label="Create New Reservation"></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="slds-p-around_medium slds-grid slds-wrap">
+            <!-- Check-In Date/Time -->
+            <lightning-input 
+                type="datetime" 
+                label="Check-In Date" 
+                value={checkInDate}
+                onchange={handleChange}
+                data-field="checkInDate"
+                required>
+            </lightning-input>
+
+            <!-- Check-Out Date/Time -->
+            <lightning-input 
+                type="datetime" 
+                label="Check-Out Date" 
+                value={checkOutDate}
+                onchange={handleChange}
+                data-field="checkOutDate"
+                required>
+            </lightning-input>
+
+            <!-- Number of Guests -->
+            <lightning-input 
+                type="number" 
+                label="Number of Guests" 
+                value={numberOfGuests}
+                onchange={handleChange}
+                data-field="numberOfGuests"
+                min="1"
+                required>
+            </lightning-input>
+        </div>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button 
+            label="Cancel" 
+            onclick={handleClose} 
+            variant="neutral">
+        </lightning-button>
+        <lightning-button 
+            class="slds-m-left_small"
+            label="Save Reservation" 
+            onclick={handleSubmit} 
+            variant="brand">
+        </lightning-button>
+    </lightning-modal-footer>
+</template>

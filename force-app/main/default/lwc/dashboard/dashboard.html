@@ -3,7 +3,7 @@
 
         <!-- Heading -->
         <div class="slds-col slds-size_1-of-1">
-            <h1 class="dashboard-heading slds-p-left_large ">Hi, Shivraj!</h1>
+            <h1 class="dashboard-heading slds-p-left_large">Hi, Shivraj!</h1>
         </div>
 
         <!-- Current Booking -->
@@ -45,11 +45,11 @@
                     <div class="slds-box slds-theme_default slds-m-around_x-small">
                         <div class="slds-grid slds-wrap">
                             <div class="slds-col slds-size_1-of-2 slds-border_right">
-                                <div class="slds-text-heading_large slds-text-align_center">2</div>
+                                <div class="slds-text-heading_large slds-text-align_center">{upcoming}</div>
                                 <div class="slds-text-title slds-text-align_center">Upcoming</div>
                             </div>
                             <div class="slds-col slds-size_1-of-2">
-                                <div class="slds-text-heading_large slds-text-align_center">1</div>
+                                <div class="slds-text-heading_large slds-text-align_center">{past}</div>
                                 <div class="slds-text-title slds-text-align_center">Past</div>
                             </div>
                         </div>
@@ -88,11 +88,11 @@
                     <div class="slds-box slds-theme_default slds-m-around_x-small">
                         <div class="slds-grid slds-wrap">
                             <div class="slds-col slds-size_1-of-2 slds-border_right">
-                                <div class="slds-text-heading_large slds-text-align_center">2</div>
+                                <div class="slds-text-heading_large slds-text-align_center">{open}</div>
                                 <div class="slds-text-title slds-text-align_center">open</div>
                             </div>
                             <div class="slds-col slds-size_1-of-2">
-                                <div class="slds-text-heading_large slds-text-align_center">1</div>
+                                <div class="slds-text-heading_large slds-text-align_center">{close}</div>
                                 <div class="slds-text-title slds-text-align_center">closed</div>
                             </div>
                         </div>
@@ -112,9 +112,9 @@
                     </lightning-button>
                 </header>
                 <div class="slds-card__body slds-card__body_inner">
-                    <p><strong>Name:</strong> Shivraj S.</p>
-                    <p><strong>Email:</strong> shivraj@example.com</p>
-                    <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                    <p><strong>Name:</strong>{name}</p>
+                    <p><strong>Email:</strong>{email}</p>
+                    <p><strong>Phone:</strong>{phone}</p>
                 </div>
             </div>
         </div>
