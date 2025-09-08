@@ -35,9 +35,6 @@ export default class BookingDetails extends NavigationMixin(LightningElement) {
             if (state.id) {
                 this.id = state.id;
                 console.log('id', this.id);
-                if (this.wiredRequestsResult) {
-                    refreshApex(this.wiredRequestsResult);
-                }
             }
             if (state.name) this.name = state.name;
         }
@@ -46,18 +43,19 @@ export default class BookingDetails extends NavigationMixin(LightningElement) {
 
     // Columns for service requests
     serviceRequestColumns = [
-        { label: 'Room', fieldName: 'room', type: 'text' },
-        { label: 'Request Type', fieldName: 'requestType', type: 'text' },
-        { label: 'Requested Date', fieldName: 'requestedDate', type: 'date' },
-        { label: 'Status', fieldName: 'status', type: 'text' },
-        {
-            type: 'button',
-            typeAttributes: {
-                label: 'View Details',
-                name: 'view_details',
-                variant: 'brand-outline'
-            }
-        }
+        { label: 'Service Number', fieldName: 'Name', type: 'text' },
+        { label: 'Request Type', fieldName: 'Request_Type__c', type: 'text' },
+        { label: 'Status', fieldName: 'Status__c', type: 'text' },
+        { label: 'Room Assigned', fieldName: 'RoomName', type: 'text' },
+        {label:'Requested Date',fieldName:'Requested_Date__c',type:'text'}
+        // {
+        //     type: 'button',
+        //     typeAttributes: {
+        //         label: 'View Details',
+        //         name: 'view_details',
+        //         variant: 'brand-outline'
+        //     }
+        // }
     ];
 
     // Columns for reservation line items
@@ -76,21 +74,14 @@ export default class BookingDetails extends NavigationMixin(LightningElement) {
         if (result.data) {
             console.log('Service Requests from Apex:', JSON.stringify(result.data));
             this.serviceRequests = result.data.map(item => ({
-                Id: item.Id,
-                Name: item.Name,
-                Room: item.Room__r ? item.Room__r.Name : '',
-                RequestType: item.Request_Type__c,
-                RequestedDate: item.Requested_Date__c,
-                Status: item.Status__c,
-                Description: item.Description__c
+                ...item,
+                RoomName: item.Room__r?.Name
             }));
-
         } else if (result.error) {
             this.serviceRequests = [];
             console.error('Error fetching service requests:', result.error);
         }
     }
-
 
     @wire(getRoomsForReservation, { reservationId: '$id' })
     wiredRooms(result) {
@@ -140,8 +131,8 @@ export default class BookingDetails extends NavigationMixin(LightningElement) {
     navigateBack() {
         this[NavigationMixin.Navigate]({
             type: 'comm__namedPage',
-            attributes: { 
-                pageName: 'booking' 
+            attributes: {
+                pageName: 'booking'
             }
         });
     }
@@ -150,18 +141,7 @@ export default class BookingDetails extends NavigationMixin(LightningElement) {
     // ------------------------
     // Demo Actions (keep existing)
     // ------------------------
-    handleEdit() {
-        this.showToast('Edit', 'Edit reservation (demo).', 'info');
-    }
-    handleMore(event) {
-        this.showToast('More Action', `You selected ${event.detail.value}`, 'info');
-    }
-    handleNewRoom() {
-        this.showToast('New Room', 'Open create-room flow (demo).', 'info');
-    }
-    handleNewLineItem() {
-        this.showToast('New Line Item', 'Open create-line-item flow (demo).', 'info');
-    }
+
     handleNewServiceRequest() {
         this.showToast('New Service Request', 'Open create-service-request flow (demo).', 'info');
     }
@@ -172,12 +152,6 @@ export default class BookingDetails extends NavigationMixin(LightningElement) {
         this.showToast('View All', 'Show all reservation line items (demo).', 'info');
     }
 
-    openRoom() {
-        this.showToast('Open Room', 'Open room details (demo).', 'info');
-    }
-    openLineItem() {
-        this.showToast('Open Line Item', 'Open line item details (demo).', 'info');
-    }
     openServiceRequest() {
         this.showToast('Open Service Request', 'Open service request details (demo).', 'info');
     }

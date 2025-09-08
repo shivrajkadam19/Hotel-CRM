@@ -16,16 +16,16 @@ public with sharing class ServiceRequestService {
     // }
 
     // Guest's personal requests
-    // public static List<Service_Request__c> getServiceRequestsForUser() {
-    //     Contact currentContact = UserSessionUtil.getCurrentContact();
-    //     return [
-    //         SELECT Id, Name, Request_Type__c, Description__c, Status__c, CreatedDate,
-    //                Reservation__c, Room__c
-    //         FROM Service_Request__c
-    //         WHERE Guest__c = :currentContact.Id
-    //         ORDER BY CreatedDate DESC
-    //     ];
-    // }
+    public static List<Service_Request__c> getServiceRequestsForUser() {
+        Contact currentContact = UserSessionUtil.getCurrentContact();
+        return [
+            SELECT Id, Name, Request_Type__c, Description__c, Status__c,
+                   Reservation__c, Room__c
+            FROM Service_Request__c
+            WHERE Guest__c = :currentContact.Id
+            ORDER BY CreatedDate DESC
+        ];
+    }
 
     // Staff fetches all open requests
     // public static List<Service_Request__c> getOpenRequestsForStaff() {

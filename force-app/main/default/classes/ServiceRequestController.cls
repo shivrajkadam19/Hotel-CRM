@@ -28,4 +28,9 @@ public with sharing class ServiceRequestController {
     public static List<Service_Request__c> getRequestsforReservation(Id reservationId){
         return ServiceRequestService.getRequestsforReservation(reservationId);
     }
+
+    @AuraEnabled(cacheable=true)
+    public static List<Service_Request__c> getServiceRequestsForUser(){
+        return ServiceRequestService.getServiceRequestsForUser();
+    }
 }

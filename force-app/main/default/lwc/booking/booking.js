@@ -1,7 +1,7 @@
 import { LightningElement, track, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { refreshApex } from '@salesforce/apex';
-import reservationForm from 'c/reservationForm';
+import NewBookingModal from 'c/newBookingModal';
 import getBookings from '@salesforce/apex/BookingController.getBookings';
 import cancelBookingModal from 'c/cancelBookingModal';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
@@ -123,16 +123,16 @@ export default class Booking extends NavigationMixin(LightningElement) {
     }
 
     async openCreateBookingModal() {
-        const result = await reservationForm.open({
+        const result = await NewBookingModal.open({
             size: 'large',
             description: 'Create a new reservation',
             label: 'Create Reservation'
         });
-
-        if (result === 'success') {
-            console.log('Reservation created, refreshing bookings...');
-            await refreshApex(this.wiredBookingsResult);
-        }
+        console.log(result);
+        // if (result === 'success') {
+        //     console.log('Reservation created, refreshing bookings...');
+        //     await refreshApex(this.wiredBookingsResult);
+        // }
     }
 
     async openCancelBookingModal(bookingId, bookingName) {

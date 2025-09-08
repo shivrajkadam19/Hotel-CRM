@@ -1,0 +1,23 @@
+<template>
+    <div class="slds-grid slds-wrap slds-grid_align-center">
+        <template if:true={serviceRequests}>
+            <template for:each={serviceRequests} for:item="req">
+                <div key={req.Id} class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_small">
+                    <lightning-card title={req.Name} icon-name="standard:service_request">
+                        <div class="slds-m-around_medium">
+                            <p><b>Request Type:</b> {req.Request_Type__c}</p>
+                            <p><b>Description:</b> {req.Description__c}</p>
+                            <p><b>Status:</b> {req.Status__c}</p>
+                            <p><b>Reservation:</b> {req.Reservation__c}</p>
+                            <p><b>Room:</b> {req.Room__c}</p>
+                        </div>
+                    </lightning-card>
+                </div>
+            </template>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-text-color_error">Error loading service requests.</p>
+        </template>
+    </div>
+</template>

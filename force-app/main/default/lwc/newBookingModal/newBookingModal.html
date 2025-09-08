@@ -1,0 +1,67 @@
+<template>
+    <lightning-modal-header label="New Booking"></lightning-modal-header>
+
+    <lightning-modal-body>
+        <!-- Contact & Booking Info -->
+        <lightning-card title="Primary Contact">
+            <div class="slds-p-around_medium">
+                <lightning-input type="search" label="Search Contact" value={contactName}></lightning-input>
+
+                <lightning-input type="datetime" label="Check-In Date" value={checkInDate} onchange={handleDateChange}></lightning-input>
+                <lightning-input type="datetime" label="Check-Out Date" value={checkOutDate} onchange={handleDateChange}></lightning-input>
+
+                <lightning-input type="number" label="Number of Nights" value={nights} readonly></lightning-input>
+                <lightning-input type="number" label="Number of Guests" value={guests} onchange={handleGuestsChange}></lightning-input>
+                <lightning-input type="number" label="Advance Payment" value={advancePayment}></lightning-input>
+            </div>
+        </lightning-card>
+
+        <!-- Room Type Filter -->
+        <lightning-card title="Filter Rooms" class="slds-m-top_small">
+            <div class="slds-p-around_medium slds-col slds-size_1-of-6">
+                <lightning-combobox
+                    name="roomTypeFilter"
+                    label="Filter by Room Type"
+                    value={selectedRoomType}
+                    placeholder="Select Room Type"
+                    options={roomTypeOptions}
+                    onchange={handleRoomTypeFilterChange}>
+                </lightning-combobox>
+            </div>
+        </lightning-card>
+
+        <!-- Room Selection -->
+        <lightning-card title="Select Rooms" class="slds-m-top_small">
+            <div class="slds-p-around_medium">
+                <!-- Grid wrapper -->
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={filteredRooms} for:item="room">
+                        <div key={room.id} class="slds-col slds-size_1-of-3 slds-p-around_small">
+                            <lightning-input 
+                                type="checkbox" 
+                                label={room.name} 
+                                checked={room.checked}
+                                data-id={room.id}
+                                onchange={handleRoomToggle}>
+                            </lightning-input>
+                            <p class="slds-text-body_small">{room.price} | {room.capacity} Guests</p>
+                            <p class="slds-text-body_small">{room.amenities}</p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </lightning-card>
+
+
+        <!-- Price Summary -->
+        <template if:true={totalPrice}>
+            <p class="slds-p-around_small slds-text-heading_small">Total Price: ₹ {totalPrice}</p>
+        </template>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <lightning-button variant="neutral" label="Clear" onclick={handleClear}></lightning-button>
+        <lightning-button variant="neutral" label="Cancel" onclick={close}></lightning-button>
+        <lightning-button variant="brand" label="Book Now" onclick={handleBook}></lightning-button>
+    </lightning-modal-footer>
+</template>
