@@ -32,6 +32,7 @@ public with sharing class BookingController {
     public static List<Reservation_Line_Item__c> getRoomsForReservation(Id reservationId) {
         return BookingService.getRoomsForReservation(reservationId);
     }
+    
     @AuraEnabled(cacheable=true)
     public static Reservation__c getBookingById(Id reservationId){
         return BookingService.getBookingById(reservationId);

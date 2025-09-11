@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Manager Booking Requests" icon-name="standard:approval">
+        <!-- Data Table -->
+        <lightning-datatable
+            key-field="id"
+            data={bookings}
+            columns={columns}
+            hide-checkbox-column="true"
+            show-row-number-column="true">
+        </lightning-datatable>
+    </lightning-card>
+</template>

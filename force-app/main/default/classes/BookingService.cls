@@ -195,5 +195,65 @@ public with sharing class BookingService {
             throw new AuraHandledException('Unable to fetch reservation.');
         }
     }
+
+    public static Id confirmBooking(Id reservationId) {
+        if (reservationId == null) {
+            throw new AuraHandledException('Reservation Id cannot be null');
+        }
+
+        try {
+            // Query the reservation record
+            Reservation__c reservation = [
+                SELECT Id, Status__c 
+                FROM Reservation__c 
+                WHERE Id = :reservationId
+            ];
+
+            // Update status
+            reservation.Status__c = 'Confirmed';
+            update reservation;
+
+            return reservation.Id;
+        } 
+        catch (Exception e) {
+            // Handle case where no reservation is found
+            throw new AuraHandledException(e.getMessage());
+        }
+    }
+
+    public static Id rejectBooking(Id reservationId, String cancellationReason) {
+        if (reservationId == null) {
+            throw new AuraHandledException('Reservation Id cannot be null');
+        }
+        if (String.isBlank(cancellationReason)) {
+            throw new AuraHandledException('Cancellation reason is required to reject a booking');
+        }
+
+        try {
+            Reservation__c reservation = [
+                SELECT Id, Status__c, Cancellation_Reason__c 
+                FROM Reservation__c 
+                WHERE Id = :reservationId
+            ];
+
+            reservation.Status__c = 'Rejected';
+            reservation.Cancellation_Reason__c = cancellationReason;
+            update reservation;
+
+            return reservation.Id;
+        } 
+        catch (Exception e) {
+            throw new AuraHandledException(e.getMessage());
+        }
+    }
+
+    public static List<Reservation__c> getPendingBookings() {
+        return [
+            SELECT Id, Name, Status__c, Check_In_Date__c
+            FROM Reservation__c
+            WHERE Status__c = 'Requested'
+            ORDER BY CreatedDate DESC
+        ];
+    }
 }
 
